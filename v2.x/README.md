@@ -1,5 +1,100 @@
 # Flarum 2.x
 
-Reserved for a future Harley's Clan Forum build targeting Flarum 2.x.
+Production theme tree for Harley's Clan Forum on Flarum 2.x. This is the
+Flarum 2 port of the `v1.x/` tree; the forum now runs Flarum 2, so new work
+goes here.
 
-This folder is not used by the production Flarum 1.x forum.
+## Install
+
+Paste this live import into Flarum's **Appearance → Custom CSS** field:
+
+```css
+@import url("https://cdn.jsdelivr.net/gh/markhitchk/hcf@main/v2.x/core/htg.forum.css");
+```
+
+Use the URL exactly as shown. Relative imports inside `htg.forum.css` remain
+under this same `v2.x/` tree.
+
+For installations that live-sync the body-only header/footer fragments
+instead of pasting their full contents, use the guarded importer with an
+explicit target:
+
+```html
+<script defer src="https://cdn.jsdelivr.net/gh/markhitchk/hcf@main/v2.x/core/fragment-importer.js" data-hcf-fragment="header"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/markhitchk/hcf@main/v2.x/core/fragment-importer.js" data-hcf-fragment="footer"></script>
+```
+
+Shared branding stays in the repository-level `assets/logos/` folder; there
+is no version-local logo copy.
+
+## What changed vs v1.x
+
+- **Core `data-theme` theming.** Flarum 2 sets `data-theme` on `<html>`
+  (`light`, `dark`, `light-hc`, `dark-hc`; `auto` is resolved client-side
+  before paint). HCF day/night rules use `[data-theme^=light]` /
+  `[data-theme^=dark]` prefix selectors so the high-contrast variants are
+  covered. `add-ons/day-night-compat.css` was rewritten around this.
+- **FoF NightMode removed.** The extension does not exist in this build:
+  no `fofnightmodechange` event, no `html.theme-dark` / `html.theme-light`
+  classes, and no `meta[name=color-scheme]` theme signal from it. The
+  footer theme sync in `core/footer.html` now derives day/night from
+  `data-theme` and observes it with a `MutationObserver` on `<html>`,
+  still writing `data-hc-theme="day"` / `"night"` on the footer element.
+- **SearchModal.** Header search no longer expands an in-header `.Search`
+  box; it opens the `SearchModal` component (`.Search` still renders
+  inside it). `add-ons/desktop-header-alerts.css` retargets its input and
+  results styling to `.SearchModal .Search` and drops the fixed
+  width/left-shift header rules.
+- **HeaderList dropdowns.** Header dropdowns (notifications/flags) now
+  render `.HeaderDropdown` / `.HeaderList` / `.HeaderList-content` /
+  `.HeaderList-header` / `.HeaderList-empty`. `add-ons/header-panels.css`
+  mirrors the existing `.NotificationList` panel treatment onto the new
+  markup; the `.NotificationList` / `.FlagList` rules stay because the
+  full-page views still use them.
+- **Direct Messages add-on dropped.** The old Direct Messages extension
+  is not in Flarum 2, so `add-ons/direct-messages.css` and
+  `add-ons/direct-messages-light.css` were **not** ported and are not
+  imported anywhere in this tree (including the phone `/conversations`
+  section that used to live in `add-ons/mobile.css`). Flarum 2 ships a
+  built-in Messages system (`flarum-messages`) instead.
+- **Core CSS variables mostly unchanged.** Flarum 2 kept the 1.x variable
+  names HCF uses (`--body-bg`, `--control-bg`, `--muted-color`,
+  `--text-color`, `--primary-color`, `--shadow-color`,
+  `--header-height-phone`, `--border-radius`, `--error-color`,
+  `--heading-color`, `--discussion-title-color`). The removed
+  `--body-color`, `--control-border` and `--btn-text` are defined by HCF
+  itself in `core/htg.desktop.css`, so no change was needed there.
+- **Font Awesome 7** is handled by Flarum 2 core; no HCF icon changes
+  were needed.
+- All internal CDN/repo references were rewritten from `v1.x/` to
+  `v2.x/`. Repository-level `assets/logos/` URLs and the HTG logo URLs
+  are unchanged.
+
+## Structure
+
+```text
+v2.x/
+├── add-ons/
+│   ├── compact-laptop.css
+│   ├── cookie-consent.css
+│   ├── day-night-compat.css
+│   ├── desktop-header-alerts.css
+│   ├── header-panels.css
+│   ├── header-stack-fix.css
+│   ├── loading-screen.css
+│   ├── mobile-auth-tip.js
+│   ├── mobile-auth-tooltip.css
+│   ├── mobile.css
+│   ├── motion.css
+│   └── seasonal/
+├── core/
+│   ├── admin.css
+│   ├── footer.html
+│   ├── fragment-importer.js
+│   ├── header.html
+│   ├── htg.desktop.css
+│   └── htg.forum.css
+└── pages/
+    ├── errors/
+    └── fof-pages/
+```

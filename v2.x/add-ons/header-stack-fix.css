@@ -1,0 +1,41 @@
+/* ==========================================================
+   HARLEY'S CLAN FORUM — CUSTOM HEADER / FLARUM AFFIX CONTRACT
+
+   The HCF custom notice is intentionally part of normal document
+   flow. Flarum 2 measures #app below that custom header and owns
+   the native navigation transition from absolute to fixed when the
+   custom header has scrolled away.
+
+   Do not make #hc-header-stack sticky/fixed and do not add HCF top
+   offsets to .App-header, .App-navigation, .App-primaryControl,
+   .App-titleControl, or .App-backControl here. Doing either creates
+   a second positioning system that fights Flarum's scroll listener.
+
+   Author: HarleyTG
+   Updated: 2026-08-26
+========================================================== */
+
+/* Keep the notice in the same normal-flow geometry defined by header.html.
+   The explicit reset also neutralizes stale/custom rules that may have made
+   this host sticky without changing the rotating slides inside it. */
+html body #hc-header-stack {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  width: 100%;
+  margin: 0;
+  z-index: 901;
+  isolation: isolate;
+}
+
+html body #hc-header-stack > .hc-slide {
+  max-width: 100%;
+}
+
+/* Flarum's native App.less + Application scroll listener remain the only
+   owners of discussion/header navigation positioning on every viewport:
+   - phones: .App-navigation + App-*Control become fixed in .App.affix
+   - tablet/desktop: .App-header becomes fixed in .App.affix
+   Their native App padding reserves the required layout space. */

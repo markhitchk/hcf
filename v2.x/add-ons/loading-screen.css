@@ -1,0 +1,381 @@
+/* =========================================================
+   HARLEY'S CLAN FORUM — WELCOME OUTLINE + LOADING SCREEN
+
+   Load AFTER add-ons/motion.css so these targeted fixes win.
+
+   Version: 1.5
+   Author: HarleyTG
+   Updated: 2026-08-26
+========================================================= */
+
+:root {
+  --hc-welcome-cyan: var(--cyan-readable, var(--primary-color, #00ffff));
+  --hc-welcome-glow: rgba(0, 255, 255, 0.38);
+  --hc-welcome-glow-soft: rgba(0, 255, 255, 0.16);
+
+  /* Flarum owns the active Day/Night palette. Keep the loader tied to those
+     live variables so a light forum never receives a forced dark boot screen. */
+  --hc-loader-bg: var(--body-bg, #080c10);
+  --hc-loader-text: var(--text-color, #e8ffff);
+  --hc-loader-muted: var(--muted-color, #9eb8c2);
+  --hc-loader-track: var(--control-bg, rgba(127, 127, 127, 0.14));
+  --hc-loader-scanline: color-mix(in srgb, var(--text-color, #e8ffff) 5%, transparent);
+  --hc-loader-shadow: color-mix(in srgb, var(--shadow-color, rgba(0, 0, 0, 0.28)) 72%, transparent);
+}
+
+/* =========================================================
+   WELCOME BOX — CARD-SHAPED ANIMATED OUTLINE
+========================================================= */
+
+.AfruxWidgets-sideNavAlt
+.AfruxWidgets-Widget.welcomebox-widget
+.AfruxWidgets-Widget-content
+.containerwb
+.backgrwb,
+.AfruxWidgets-sideNavAlt
+.AfruxWidgets-Widget.welcomebox-widget
+.AfruxWidgets-Widget-content
+.containerwb
+.backgrwbguest {
+  position: relative !important;
+  isolation: isolate;
+}
+
+.AfruxWidgets-sideNavAlt
+.AfruxWidgets-Widget.welcomebox-widget
+.AfruxWidgets-Widget-content
+.containerwb
+.backgrwb::after,
+.AfruxWidgets-sideNavAlt
+.AfruxWidgets-Widget.welcomebox-widget
+.AfruxWidgets-Widget-content
+.containerwb
+.backgrwbguest::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  box-sizing: border-box !important;
+  border: 1px solid rgba(0, 255, 255, 0.58) !important;
+  border-radius: inherit !important;
+  background: none !important;
+  opacity: 0.94 !important;
+  pointer-events: none !important;
+  transform: none !important;
+  z-index: 20 !important;
+  box-shadow:
+    inset 0 0 8px var(--hc-welcome-glow-soft),
+    0 0 10px var(--hc-welcome-glow-soft) !important;
+  animation: hc-welcome-outline-pulse 3.6s ease-in-out infinite !important;
+}
+
+@supports ((-webkit-mask-composite: xor) or (mask-composite: exclude)) {
+  .AfruxWidgets-sideNavAlt
+  .AfruxWidgets-Widget.welcomebox-widget
+  .AfruxWidgets-Widget-content
+  .containerwb
+  .backgrwb::after,
+  .AfruxWidgets-sideNavAlt
+  .AfruxWidgets-Widget.welcomebox-widget
+  .AfruxWidgets-Widget-content
+  .containerwb
+  .backgrwbguest::after {
+    border: 0 !important;
+    padding: 1px !important;
+    background: linear-gradient(
+      115deg,
+      transparent 0%,
+      transparent 24%,
+      rgba(255, 255, 255, 0.28) 40%,
+      var(--hc-welcome-cyan) 47%,
+      #ffffff 50%,
+      var(--hc-welcome-cyan) 53%,
+      rgba(255, 255, 255, 0.28) 60%,
+      transparent 76%,
+      transparent 100%
+    ) !important;
+    background-size: 300% 300% !important;
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0) !important;
+    -webkit-mask-composite: xor !important;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0) !important;
+    mask-composite: exclude !important;
+    animation:
+      hc-welcome-outline-flow 5.6s linear infinite,
+      hc-welcome-outline-pulse 3.6s ease-in-out infinite !important;
+  }
+}
+
+@keyframes hc-welcome-outline-flow {
+  from { background-position: 125% 125%; }
+  to { background-position: -125% -125%; }
+}
+
+@keyframes hc-welcome-outline-pulse {
+  0%, 100% {
+    opacity: 0.68;
+    filter: brightness(0.92);
+    box-shadow:
+      inset 0 0 6px var(--hc-welcome-glow-soft),
+      0 0 8px var(--hc-welcome-glow-soft);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.18);
+    box-shadow:
+      inset 0 0 11px var(--hc-welcome-glow-soft),
+      0 0 17px var(--hc-welcome-glow);
+  }
+}
+
+/* =========================================================
+   FLARUM LOADING SCREEN
+
+   Expected HTML:
+   <div id="flarum-loading" style="display: none;">Loading...</div>
+
+   Boot UX (v1.5):
+   - Soft ambient cyan field (no CRT scanlines)
+   - Canonical HCF HTG.svg mark + title with restrained breathe
+   - Progress track: staged fill holds near complete + continuous shimmer
+   - Muted uppercase status uses the element text ("Loading...")
+   - Day/Night via --hc-loader-* from day-night-compat.css
+========================================================= */
+
+#flarum-loading {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483000 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  min-height: 100dvh !important;
+  padding: 28px !important;
+  display: none;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  text-align: center !important;
+  text-transform: uppercase !important;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.45 !important;
+  letter-spacing: 0.18em !important;
+  color: var(--hc-loader-muted) !important;
+  text-shadow: none !important;
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 40%,
+      color-mix(in srgb, var(--hc-welcome-cyan, #00b8f0) 14%, transparent) 0%,
+      color-mix(in srgb, var(--hc-welcome-cyan, #00b8f0) 5%, transparent) 42%,
+      transparent 72%
+    ),
+    radial-gradient(
+      circle at 50% 110%,
+      color-mix(in srgb, var(--hc-welcome-cyan, #00b8f0) 7%, transparent) 0%,
+      transparent 50%
+    ),
+    var(--hc-loader-bg) !important;
+}
+
+#flarum-loading:not([style*="display: none"]):not([style*="display:none"]) {
+  display: flex !important;
+}
+
+#flarum-loading[style*="display: none"],
+#flarum-loading[style*="display:none"] {
+  display: none !important;
+}
+
+/* Logo + forum title. The same canonical repository-level HCF mark is used by
+   footer Discord feedback and FoF/error loaders; no app-repo asset is used. */
+#flarum-loading::before {
+  content: "Harley's Clan Forum" !important;
+  position: relative !important;
+  z-index: 2 !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  width: min(420px, 90vw) !important;
+  min-height: 128px !important;
+  margin: 0 auto !important;
+  padding-top: 100px !important;
+  text-transform: none !important;
+  font-size: 24px !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0.02em !important;
+  color: var(--hc-loader-text) !important;
+  background:
+    url("https://cdn.jsdelivr.net/gh/markhitchk/hcf@main/assets/logos/HTG.svg")
+    center top / 84px 84px no-repeat !important;
+  filter: drop-shadow(
+    0 8px 20px color-mix(in srgb, var(--hc-welcome-cyan, #00b8f0) 28%, transparent)
+  );
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--hc-loader-bg) 35%, transparent) !important;
+  animation: hc-loader-logo-breathe 2.8s ease-in-out infinite !important;
+}
+
+/*
+ * Progress track under the title.
+ * Fill stages toward ~94% then holds; the shimmer widens at the final stage.
+ * Flarum hides #flarum-loading when ready.
+ * Shimmer keeps the bar alive while waiting on the final bootstrap step.
+ */
+#flarum-loading::after {
+  content: "" !important;
+  position: relative !important;
+  z-index: 2 !important;
+  display: block !important;
+  order: 3 !important;
+  box-sizing: border-box !important;
+  width: min(300px, 78vw) !important;
+  height: 8px !important;
+  margin: 2px auto 0 !important;
+  border: 1px solid color-mix(in srgb, var(--hc-welcome-cyan, #00b8f0) 42%, transparent) !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+  background-color: var(--hc-loader-track) !important;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--hc-welcome-cyan, #00b8f0) 30%, transparent) 42%,
+      color-mix(in srgb, #ffffff 60%, var(--hc-welcome-cyan, #00b8f0)) 50%,
+      color-mix(in srgb, var(--hc-welcome-cyan, #00b8f0) 30%, transparent) 58%,
+      transparent 100%
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--hc-welcome-cyan, #00b8f0) 72%, #006b8a) 0%,
+      var(--hc-welcome-cyan, #00b8f0) 52%,
+      color-mix(in srgb, var(--hc-welcome-cyan, #00b8f0) 50%, #e8ffff) 100%
+    ) !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: -50% 0, left center !important;
+  background-size: 42% 100%, 0% 100% !important;
+  box-shadow:
+    inset 0 1px 2px color-mix(in srgb, #000000 16%, transparent),
+    0 0 14px color-mix(in srgb, var(--hc-welcome-cyan, #00b8f0) 16%, transparent) !important;
+  animation:
+    hc-loader-progress 8.5s cubic-bezier(0.22, 0.61, 0.36, 1) forwards,
+    hc-loader-shimmer 1.55s linear infinite !important;
+}
+
+@keyframes hc-loader-logo-breathe {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    filter: brightness(1) drop-shadow(
+      0 6px 14px color-mix(in srgb, var(--hc-welcome-cyan, #00b8f0) 22%, transparent)
+    );
+  }
+  50% {
+    transform: translateY(-4px) scale(1.03);
+    filter: brightness(1.07) drop-shadow(
+      0 12px 24px color-mix(in srgb, var(--hc-welcome-cyan, #00b8f0) 36%, transparent)
+    );
+  }
+}
+
+@keyframes hc-loader-progress {
+  0%   { background-size: 42% 100%, 4% 100%; }
+  14%  { background-size: 42% 100%, 20% 100%; }
+  30%  { background-size: 42% 100%, 38% 100%; }
+  50%  { background-size: 42% 100%, 58% 100%; }
+  70%  { background-size: 42% 100%, 74% 100%; }
+  86%  { background-size: 42% 100%, 88% 100%; }
+  100% { background-size: 96% 100%, 94% 100%; }
+}
+
+@keyframes hc-loader-shimmer {
+  0%   { background-position: -50% 0, left center; }
+  100% { background-position: 150% 0, left center; }
+}
+
+/* =========================================================
+   MOBILE LOADING SCREEN
+========================================================= */
+
+@media (max-width: 700px) {
+  #flarum-loading {
+    padding: 22px 16px !important;
+    gap: 12px !important;
+    font-size: 10px !important;
+    letter-spacing: 0.15em !important;
+  }
+
+  #flarum-loading::before {
+    width: min(320px, 92vw) !important;
+    min-height: 108px !important;
+    padding-top: 84px !important;
+    font-size: 19px !important;
+    background-size: 68px 68px !important;
+  }
+
+  #flarum-loading::after {
+    width: min(260px, 82vw) !important;
+    height: 7px !important;
+  }
+
+  .AfruxWidgets-sideNavAlt
+  .AfruxWidgets-Widget.welcomebox-widget
+  .AfruxWidgets-Widget-content
+  .containerwb
+  .backgrwb::after,
+  .AfruxWidgets-sideNavAlt
+  .AfruxWidgets-Widget.welcomebox-widget
+  .AfruxWidgets-Widget-content
+  .containerwb
+  .backgrwbguest::after {
+    border-radius: 20px 20px 0 0 !important;
+  }
+}
+
+@media (max-height: 520px) {
+  #flarum-loading {
+    gap: 8px !important;
+  }
+
+  #flarum-loading::before {
+    min-height: 80px !important;
+    padding-top: 60px !important;
+    font-size: 17px !important;
+    background-size: 52px 52px !important;
+  }
+
+  #flarum-loading::after {
+    height: 6px !important;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .AfruxWidgets-sideNavAlt
+  .AfruxWidgets-Widget.welcomebox-widget
+  .AfruxWidgets-Widget-content
+  .containerwb
+  .backgrwb::after,
+  .AfruxWidgets-sideNavAlt
+  .AfruxWidgets-Widget.welcomebox-widget
+  .AfruxWidgets-Widget-content
+  .containerwb
+  .backgrwbguest::after,
+  #flarum-loading::before,
+  #flarum-loading::after {
+    animation: none !important;
+  }
+
+  #flarum-loading::after {
+    background-size: 42% 100%, 72% 100% !important;
+    background-position: 0 0, left center !important;
+  }
+}

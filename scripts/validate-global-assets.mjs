@@ -18,7 +18,7 @@ const sharedLogoMaxBytes = new Map([
 ]);
 const canonicalLogoBase = "https://cdn.jsdelivr.net/gh/markhitchk/hcf@main/assets/logos/";
 const canonicalHcfMark = `${canonicalLogoBase}HTG.svg`;
-const versionAssetsRoot = resolve(repositoryRoot, "v1.x/assets");
+const versionAssetsRoots = ["v1.x", "v2.x"].map((version) => resolve(repositoryRoot, version, "assets"));
 
 function walk(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -51,8 +51,8 @@ function checkRelativeAssetReferences(file, source) {
   for (const match of source.matchAll(pattern)) {
     const reference = stripQueryAndHash(match[0]);
     const resolved = resolve(dirname(file), reference);
-    if (isInside(resolved, versionAssetsRoot)) {
-      fail(file, `relative asset path resolves into removed v1.x/assets: ${match[0]}`);
+    if (versionAssetsRoots.some((root) => isInside(resolved, root))) {
+      fail(file, `relative asset path resolves into removed version-local assets: ${match[0]}`);
     }
   }
 }
@@ -74,8 +74,8 @@ for (const file of walk(repositoryRoot)) {
   const source = readFileSync(file, "utf8");
   const isRuntimeFile = runtimeExtensions.has(extension);
 
-  if (isRuntimeFile && /v1\.x\/assets\//i.test(source)) {
-    fail(file, "hard-coded v1.x/assets reference; shared assets belong under repository-level assets/");
+  if (isRuntimeFile && /v[12]\.x\/assets\//i.test(source)) {
+    fail(file, "hard-coded version-local assets reference; shared assets belong under repository-level assets/");
   }
 
   if (/raw\.githubusercontent\.com\/HarleyTG-O\/logo\/main/i.test(source)) {
@@ -113,15 +113,18 @@ for (const name of sharedLogoNames) {
   }
 }
 
-if (existsSync(resolve(repositoryRoot, "v1.x/assets"))) {
-  failures.push("v1.x/assets: version-local asset directory must not exist; use repository-level assets/");
+for (const version of ["v1.x", "v2.x"]) {
+  if (existsSync(resolve(repositoryRoot, version, "assets"))) {
+    failures.push(`${version}/assets: version-local asset directory must not exist; use repository-level assets/`);
+  }
 }
 
 // The main forum loader, FoF/error loaders, and Discord feedback share the
 // canonical HTG.svg mark. Alternative shared assets may remain available for
 // designs that explicitly need them, but these core identity surfaces must not
 // silently drift to an app icon, neon fallback, or external repository asset.
-const loaderFile = resolve(repositoryRoot, "v1.x/add-ons/loading-screen.css");
+for (const version of ["v1.x", "v2.x"]) {
+const loaderFile = resolve(repositoryRoot, version, "add-ons/loading-screen.css");
 const loaderSource = readFileSync(loaderFile, "utf8");
 if (!loaderSource.includes(canonicalHcfMark)) {
   fail(loaderFile, "main Flarum loading screen must use the canonical assets/logos/HTG.svg mark");
@@ -130,7 +133,7 @@ if (/assets\/logos\/htg-neon\.png/i.test(loaderSource)) {
   fail(loaderFile, "stale neon logo remains in the main Flarum loading screen");
 }
 
-const footerFile = resolve(repositoryRoot, "v1.x/core/footer.html");
+const footerFile = resolve(repositoryRoot, version, "core/footer.html");
 const footerSource = readFileSync(footerFile, "utf8");
 const escapedCanonicalMark = canonicalHcfMark.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const feedbackLogoPattern = new RegExp(
@@ -141,10 +144,10 @@ if (!feedbackLogoPattern.test(footerSource)) {
   fail(footerFile, "Discord feedback must use the canonical assets/logos/HTG.svg mark");
 }
 
-// Preserve Flarum 1.x's native affix architecture. The custom notice must
+// Preserve Flarum's native affix architecture. The custom notice must
 // remain in normal flow so Flarum's scroll listener can measure #app and own
 // the absolute -> fixed transition without a second sticky/fixed offset layer.
-const headerStackFile = resolve(repositoryRoot, "v1.x/add-ons/header-stack-fix.css");
+const headerStackFile = resolve(repositoryRoot, version, "add-ons/header-stack-fix.css");
 const headerStackSource = stripCssComments(readFileSync(headerStackFile, "utf8"));
 if (/html\s+body\s+#hc-header-stack\s*\{[^}]*\bposition\s*:\s*(?:sticky|fixed)\b/is.test(headerStackSource)) {
   fail(headerStackFile, "custom notice must stay in normal document flow; sticky/fixed positioning breaks Flarum affix geometry");
@@ -153,6 +156,7 @@ if (/\.(?:App-header|App-navigation|App-primaryControl|App-titleControl|App-back
   fail(headerStackFile, "do not apply HCF top offsets to Flarum-owned navigation controls");
 }
 
+}
 if (failures.length) {
   console.error(`Global asset validation failed with ${failures.length} issue(s):`);
   for (const failure of failures) console.error(`- ${failure}`);

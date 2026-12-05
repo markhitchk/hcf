@@ -1,0 +1,254 @@
+/* ==========================================================
+   HARLEY'S CLAN FORUM — DESKTOP HEADER + ALERT STABILITY PATCH
+
+   Flarum 2: header search opens the SearchModal component (the
+   .Search component still renders inside it); alert rules below
+   are unchanged from the previous header/alert patch.
+
+   Theme colors intentionally come from Flarum 2 root variables:
+   dark mode gets dark surfaces and light mode gets light surfaces.
+
+   Scope: desktop/tablet-up only (imported by htg.forum.css)
+   Desktop range: 768px and up, with no fixed upper breakpoint.
+   Version: 2.0
+   Author: HarleyTG
+   Updated: 2026-12-05
+========================================================== */
+
+/* ----------------------------------------------------------
+   SEARCH MODAL
+
+   Flarum 1.x kept an expanding .Search box inside the header, so
+   the old rules sized that box and cancelled its focused
+   margin-left:-400px shift. Flarum 2 opens .SearchModal instead,
+   so the fixed width / left-shift rules are removed (they would
+   break the modal) and the same input/results styling is
+   retargeted to the .Search inside .SearchModal.
+---------------------------------------------------------- */
+@media screen and (min-width: 768px) {
+  .SearchModal .Search,
+  .SearchModal .Search-input {
+    min-width: 0 !important;
+  }
+
+  .SearchModal .Search-input {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Scope this fix to Flarum's Search component so other FormControls
+     keep their existing sizing. */
+  .SearchModal .Search-input > input.FormControl,
+  .SearchModal .Search.focused .Search-input > input.FormControl {
+    float: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding-left: 32px !important;
+    padding-right: 32px !important;
+
+    background: var(--control-bg, var(--body-bg)) !important;
+    color: var(--text-color, #111) !important;
+    border: 1px solid var(--control-bg-shaded, var(--control-bg)) !important;
+  }
+
+  .SearchModal .Search-input > input.FormControl::placeholder {
+    color: var(--muted-color, #777) !important;
+    opacity: 1 !important;
+  }
+
+  .SearchModal .Search-input > input.FormControl:focus {
+    background: var(--body-bg, #fff) !important;
+    color: var(--text-color, #111) !important;
+    border-color: var(--primary-color, #00b8f0) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color, #00b8f0) 22%, transparent) !important;
+  }
+
+  /* Results stay bounded by the viewport inside the modal instead
+     of forcing the modal wider. */
+  .SearchModal .Search-results,
+  .SearchModal .Search.focused .Search-results {
+    width: min(520px, calc(100vw - 24px)) !important;
+    min-width: 100% !important;
+    max-width: min(520px, calc(100vw - 24px)) !important;
+    box-sizing: border-box !important;
+
+    background: var(--body-bg, #fff) !important;
+    color: var(--text-color, #111) !important;
+    border: 1px solid var(--control-bg-shaded, var(--control-bg)) !important;
+    box-shadow: 0 12px 32px var(--shadow-color, rgba(0, 0, 0, .18)) !important;
+  }
+
+  .SearchModal .Search-results > li > a,
+  .SearchModal .Search-results > li > button,
+  .SearchModal .Search-results .Dropdown-header {
+    color: var(--text-color, #111) !important;
+  }
+
+  .SearchModal .Search-results > li.active > a,
+  .SearchModal .Search-results > li > a:hover,
+  .SearchModal .Search-results > li > a:focus-visible {
+    background: var(--control-bg, transparent) !important;
+    color: var(--primary-color, #00b8f0) !important;
+  }
+
+  .SearchModal .Search-results .DiscussionSearchResult-excerpt {
+    color: var(--muted-color, #777) !important;
+  }
+}
+
+/* ----------------------------------------------------------
+   FLARUM ALERT MANAGER
+
+   HCF's master .Alert card uses a centered column layout for modal
+   and inline notices. Core AlertManager toasts are different: their
+   body, action controls, and dismiss button should read horizontally.
+
+   Do not use a fixed yellow/dark alert background here. Flarum's
+   --body-bg-shaded is generated from the active forum theme, which
+   means it is dark in dark mode and light in light mode. Text and
+   controls follow the matching Flarum text/control variables.
+---------------------------------------------------------- */
+.AlertManager {
+  max-width: calc(100vw - 40px) !important;
+}
+
+.AlertManager > .Alert {
+  /* Override variant-provided bright alert surfaces while preserving
+     semantic status through the left accent border below. */
+  --alert-bg: var(--body-bg-shaded, var(--body-bg)) !important;
+  --alert-color: var(--text-color, #111) !important;
+
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+
+  width: fit-content !important;
+  max-width: min(760px, calc(100vw - 40px)) !important;
+  margin-top: 12px !important;
+  padding: 12px 48px 12px 16px !important;
+  box-sizing: border-box !important;
+
+  background: var(--body-bg-shaded, var(--body-bg)) !important;
+  color: var(--text-color, #111) !important;
+  border: 1px solid var(--control-bg-shaded, var(--control-bg)) !important;
+  border-left: 4px solid var(--primary-color, #00b8f0) !important;
+  box-shadow: 0 10px 28px var(--shadow-color, rgba(0, 0, 0, .22)) !important;
+  text-align: left !important;
+}
+
+/* Keep error/success meaning without turning the entire toast into a
+   bright status color. Only the accent changes; the surface stays
+   matched to the active dark/light theme. */
+.AlertManager > .Alert--error {
+  border-left-color: var(--error-color, #d0021b) !important;
+}
+
+.AlertManager > .Alert--success {
+  border-left-color: var(--enabled-color, #2ecc40) !important;
+}
+
+.AlertManager > .Alert .Alert-body,
+.AlertManager > .Alert .Alert-title,
+.AlertManager > .Alert .Alert-title-text {
+  color: var(--text-color, #111) !important;
+}
+
+.AlertManager > .Alert .Alert-body {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  line-height: 1.4 !important;
+  overflow-wrap: anywhere !important;
+}
+
+.AlertManager > .Alert a,
+.AlertManager > .Alert .Button--link {
+  color: var(--primary-color, #00b8f0) !important;
+}
+
+.AlertManager > .Alert .Alert-controls {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.AlertManager > .Alert .Alert-controls > li {
+  display: flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.AlertManager > .Alert .Alert-controls .Button--link:not(.Alert-dismiss) {
+  background: var(--control-bg, transparent) !important;
+  color: var(--primary-color, #00b8f0) !important;
+  border-radius: 8px !important;
+}
+
+.AlertManager > .Alert .Alert-controls .Button--link:not(.Alert-dismiss):hover,
+.AlertManager > .Alert .Alert-controls .Button--link:not(.Alert-dismiss):focus-visible {
+  background: var(--control-bg-light, var(--control-bg)) !important;
+  color: var(--primary-color, #00b8f0) !important;
+}
+
+/* Flarum places Alert-dismiss inside Alert-controls. Keep it visually
+   anchored at the far-right without letting its list item distort spacing. */
+.AlertManager > .Alert .Alert-dismiss {
+  position: absolute !important;
+  top: 50% !important;
+  right: 8px !important;
+  bottom: auto !important;
+  left: auto !important;
+  margin: 0 !important;
+  transform: translateY(-50%) !important;
+
+  background: var(--control-bg, transparent) !important;
+  color: var(--text-color, #111) !important;
+}
+
+.AlertManager > .Alert .Alert-dismiss:hover,
+.AlertManager > .Alert .Alert-dismiss:focus-visible {
+  background: var(--control-bg-light, var(--control-bg)) !important;
+  color: var(--primary-color, #00b8f0) !important;
+  transform: translateY(-50%) scale(1.06) !important;
+}
+
+/* Short/narrow desktop windows may need the action row below the text,
+   but remain desktop and must not inherit phone drawer behavior. */
+@media screen and (min-width: 768px) and (max-width: 900px) {
+  .AlertManager > .Alert {
+    flex-wrap: wrap !important;
+    gap: 8px 10px !important;
+  }
+
+  .AlertManager > .Alert .Alert-controls {
+    flex: 1 0 100% !important;
+    justify-content: flex-start !important;
+    padding-right: 30px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .SearchModal .Search,
+  .SearchModal .Search *,
+  .AlertManager > .Alert,
+  .AlertManager > .Alert * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

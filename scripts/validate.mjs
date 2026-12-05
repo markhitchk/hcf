@@ -110,11 +110,11 @@ for (const file of files) {
 
   if (/raw\.githubusercontent\.com\/HarleyTG-O\/logo\/main/i.test(source)) fail(file, "legacy external logo URL");
   if (/HTG-Icon\.(?:svg|png)/.test(source)) fail(file, "reference to retired empty logo asset");
-  if (repositoryPath.startsWith("v1.x/") && /(?:v1\.x\/assets\/logos\/|(?:\.\.\/)+assets\/logos\/)(?:HTG\.svg|HTG\.png)/i.test(source)) {
+  if (/^v[12]\.x\//.test(repositoryPath) && /(?:v[12]\.x\/assets\/logos\/|(?:\.\.\/)+assets\/logos\/)(?:HTG\.svg|HTG\.png)/i.test(source)) {
     fail(file, "version-local HTG logo reference; use global assets/logos");
   }
   if (/body\s+when\s*\(/.test(source)) fail(file, "Less-only conditional in a CSS file");
-  if (repositoryPath.startsWith("v1.x/") && /\b(?:console\.log|debugger)\b/.test(source)) {
+  if (/^v[12]\.x\//.test(repositoryPath) && /\b(?:console\.log|debugger)\b/.test(source)) {
     fail(file, "debug statement");
   }
 
@@ -147,12 +147,14 @@ for (const file of files) {
   }
 }
 
+for (const version of ["v1.x", "v2.x"]) {
 for (const name of ["header.html", "footer.html"]) {
-  const file = resolve(repositoryRoot, "v1.x/core", name);
+  const file = resolve(repositoryRoot, version, "core", name);
   const source = readFileSync(file, "utf8");
   if (/<!doctype|<\/?(?:html|head|body)\b/i.test(source)) {
     fail(file, "must remain a body-only Flarum custom HTML fragment");
   }
+}
 }
 
 // Shared branding belongs only at repository level. Version folders must
@@ -161,17 +163,20 @@ for (const name of ["HTG.svg", "htg-icon.png", "htg-neon.png"]) {
   const file = resolve(repositoryRoot, "assets/logos", name);
   if (!existsSync(file)) fail(file, "required global logo asset is missing");
 }
-if (existsSync(resolve(repositoryRoot, "v1.x/assets/logos"))) {
-  errors.push("v1.x/assets/logos: duplicate version-local logo directory must not exist");
+for (const version of ["v1.x", "v2.x"]) {
+  if (existsSync(resolve(repositoryRoot, version, "assets/logos"))) {
+    errors.push(`${version}/assets/logos: duplicate version-local logo directory must not exist`);
+  }
 }
 
-const entryFile = resolve(repositoryRoot, "v1.x/core/htg.forum.css");
+for (const version of ["v1.x", "v2.x"]) {
+const entryFile = resolve(repositoryRoot, version, "core/htg.forum.css");
 const entry = readFileSync(entryFile, "utf8");
 for (const required of [
   '../add-ons/cookie-consent.css")',
   '../add-ons/motion.css") screen and (max-width: 767.98px)',
   '../add-ons/header-panels.css") screen and (max-width: 767.98px)',
-  '../add-ons/direct-messages.css") screen and (max-width: 767.98px)',
+  ...(version === "v1.x" ? ['../add-ons/direct-messages.css") screen and (max-width: 767.98px)'] : []),
   '../add-ons/loading-screen.css") screen and (max-width: 767.98px)',
   '../add-ons/mobile.css") screen and (max-width: 767.98px)',
   '../add-ons/mobile-auth-tooltip.css") screen and (max-width: 767.98px)',
@@ -183,7 +188,7 @@ for (const required of [
   if (!entry.includes(required)) fail(entryFile, `missing Flarum breakpoint import: ${required}`);
 }
 
-const mobileFile = resolve(repositoryRoot, "v1.x/add-ons/mobile.css");
+const mobileFile = resolve(repositoryRoot, version, "add-ons/mobile.css");
 const mobile = readFileSync(mobileFile, "utf8");
 for (const required of [
   ".AlertManager-alert",
@@ -216,7 +221,7 @@ if (/html body \.App \.Dropdown-menu\s*,\s*html body \.App \.Search-results/.tes
   fail(mobileFile, "global phone dropdown width override replaces Flarum sheet geometry");
 }
 
-const panelFile = resolve(repositoryRoot, "v1.x/add-ons/header-panels.css");
+const panelFile = resolve(repositoryRoot, version, "add-ons/header-panels.css");
 const panels = readFileSync(panelFile, "utf8");
 if (!panels.includes(".DraftsDropdown")) {
   fail(panelFile, "FoF Drafts is missing from shared header panels");
@@ -225,29 +230,29 @@ if (!/App-drawer[\s\S]{0,800}NotificationsDropdown[\s\S]{0,800}display:\s*none\s
   fail(panelFile, "transient mobile dropdown is not hidden before route navigation");
 }
 
-const headerFile = resolve(repositoryRoot, "v1.x/core/header.html");
+const headerFile = resolve(repositoryRoot, version, "core/header.html");
 const header = readFileSync(headerFile, "utf8");
 if (header.includes("hcfMobileHeaderPanels")) {
   fail(headerFile, "mobile header override disables Flarum's native route navigation");
 }
 
-const motionFile = resolve(repositoryRoot, "v1.x/add-ons/motion.css");
+const motionFile = resolve(repositoryRoot, version, "add-ons/motion.css");
 if (/@import\b/.test(readFileSync(motionFile, "utf8"))) {
   fail(motionFile, "motion layer must not import an external animation bundle");
 }
 
-const loaderFile = resolve(repositoryRoot, "v1.x/add-ons/loading-screen.css");
+const loaderFile = resolve(repositoryRoot, version, "add-ons/loading-screen.css");
 const loader = readFileSync(loaderFile, "utf8");
 if (!/@keyframes\s+hc-loader-progress/.test(loader) || !/100%\s*\{\s*background-size:\s*96%/s.test(loader)) {
   fail(loaderFile, "staged loading progress animation is missing");
 }
 
 // P3: optional live fragment importer must preserve the canonical body-only sources.
-const fragmentImporterFile = resolve(repositoryRoot, "v1.x/core/fragment-importer.js");
+const fragmentImporterFile = resolve(repositoryRoot, version, "core/fragment-importer.js");
 const fragmentImporter = readFileSync(fragmentImporterFile, "utf8");
 for (const required of [
   "data-hcf-fragment",
-  "https://cdn.jsdelivr.net/gh/markhitchk/hcf@main/v1.x/core/",
+  `https://cdn.jsdelivr.net/gh/markhitchk/hcf@main/${version}/core/`,
   "kind + '.html'",
   "template.content.cloneNode(true)",
   "scripts.reduce",
@@ -261,19 +266,19 @@ if (fragmentImporterSyntax.status !== 0) {
 }
 
 // P3: error shells share one stylesheet; loader JS must not carry a duplicate CSS bundle.
-const errorCssFile = resolve(repositoryRoot, "v1.x/pages/errors/error.css");
+const errorCssFile = resolve(repositoryRoot, version, "pages/errors/error.css");
 const errorCss = readFileSync(errorCssFile, "utf8");
 if (!errorCss.includes("--hc: #00b8f0")) fail(errorCssFile, "primary HCF cyan token is missing");
 if (!/@media\s*\(prefers-reduced-motion:\s*reduce\)/.test(errorCss) || !/animation:\s*none\s*!important/.test(errorCss)) {
   fail(errorCssFile, "reduced-motion error-page fallback is missing");
 }
 for (const name of ["403.html", "404.html", "500.html", "503.html", "error.html"]) {
-  const file = resolve(repositoryRoot, "v1.x/pages/errors", name);
+  const file = resolve(repositoryRoot, version, "pages/errors", name);
   const source = readFileSync(file, "utf8");
-  if (!source.includes("v1.x/pages/errors/error.css")) fail(file, "shared error.css is not loaded");
+  if (!source.includes(`${version}/pages/errors/error.css`)) fail(file, "shared error.css is not loaded");
   if (/<style\b/i.test(source)) fail(file, "duplicate inline error-page CSS remains");
 }
-const errorLoaderFile = resolve(repositoryRoot, "v1.x/pages/errors/error-loader.js");
+const errorLoaderFile = resolve(repositoryRoot, version, "pages/errors/error-loader.js");
 const errorLoader = readFileSync(errorLoaderFile, "utf8");
 if (/hcf-error-style|createElement\(['\"]style['\"]\)/.test(errorLoader)) {
   fail(errorLoaderFile, "error loader still injects the extracted stylesheet");
@@ -287,20 +292,21 @@ if (!/@media\s*\(prefers-reduced-motion:\s*reduce\)/.test(motionSource) || !/tra
 if (!/Button:not\(\.Dropdown-toggle\):not\(:disabled\):active[\s\S]{0,120}transform:\s*none\s*!important/.test(motionSource)) {
   fail(motionFile, "reduced-motion touch transform reset is missing");
 }
-const fofRuntimeMotionFile = resolve(repositoryRoot, "v1.x/pages/fof-pages/hcf-page-runtime.css");
+const fofRuntimeMotionFile = resolve(repositoryRoot, version, "pages/fof-pages/hcf-page-runtime.css");
 const fofRuntimeMotion = readFileSync(fofRuntimeMotionFile, "utf8");
 if (!/@media\s*\(prefers-reduced-motion:\s*reduce\)/.test(fofRuntimeMotion) || !/transition:\s*none\s*!important/.test(fofRuntimeMotion)) {
   fail(fofRuntimeMotionFile, "FoF runtime reduced-motion coverage is missing");
 }
 
-const holidayFile = resolve(repositoryRoot, "v1.x/add-ons/seasonal/holidays.js");
+const holidayFile = resolve(repositoryRoot, version, "add-ons/seasonal/holidays.js");
 const syntax = spawnSync(process.execPath, ["--check", holidayFile], { encoding: "utf8" });
 if (syntax.status !== 0) fail(holidayFile, syntax.stderr.trim() || "JavaScript syntax check failed");
 
+}
 if (errors.length) {
   console.error(`Validation failed with ${errors.length} issue(s):`);
   for (const error of errors) console.error(`- ${error}`);
   process.exit(1);
 }
 
-console.log(`Validated ${files.length} files for HCF and Flarum 1.x compatibility.`);
+console.log(`Validated ${files.length} files for HCF and Flarum 1.x/2.x compatibility.`);

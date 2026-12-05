@@ -1,0 +1,43 @@
+/* =========================================================
+   HARLEY'S CLAN FORUM — ERROR PAGE COMPATIBILITY SHELL
+   Error pages use the same FoF Pages visual system.
+   Version: 2.0
+   Updated: 2026-08-26
+========================================================= */
+
+@import url("https://cdn.jsdelivr.net/gh/markhitchk/hcf@main/v2.x/pages/fof-pages/hcf-page-v2.1.css?v=2.2a1");
+@import url("https://cdn.jsdelivr.net/gh/markhitchk/hcf@main/v2.x/pages/fof-pages/hcf-page-runtime.css?v=2.2a1");
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 24px);
+  overflow-x: hidden;
+  box-sizing: border-box;
+  background: #0d1014;
+  color: #eefcff;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+
+body > .hcf-page {
+  width: min(980px, 100%);
+}
+
+@media (max-width: 767.98px) {
+  body {
+    display: block;
+    padding: 10px;
+  }
+
+  body > .hcf-page {
+    margin: 0 auto;
+  }
+}
