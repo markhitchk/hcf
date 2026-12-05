@@ -45,9 +45,9 @@
   min-width: 0 !important;
 }
 
-.Search {
-  max-width: min(240px, 22vw) !important;
-}
+/* Flarum 2 has no in-header search box (header search opens the
+   SearchModal), so the v1.x .Search width cap is gone; the modal
+   keeps Flarum's own width. */
 
 li.item-session .Dropdown-toggle.Button--user {
   height: 36px !important;

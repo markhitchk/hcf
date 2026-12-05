@@ -11,6 +11,10 @@
      standalone CSS file in both light and dark configurations.
    - Kept scoped to admin-only selectors (.App-nav .AdminNav, .Extension*,
      admin .Modal-content, etc.) so nothing here leaks onto the forum.
+   - Flarum 2.0: the old ExtensionsPage / .ExtensionList-Category grid is
+     gone upstream; extension card styling is retargeted to the dashboard
+     Extension Health widget (.ExtensionsWidget*). AdminNav is still a
+     SelectDropdown (.Dropdown-menu) in 2.0, so the nav rules below stand.
 =================================== */
 
 :root {
@@ -142,13 +146,21 @@ div#content {
 /* ===================================
    EXTENSION LIST / CARDS
 =================================== */
-.ExtensionList-Category,
 .Widget,
 .ExtensionsWidget {
   border-radius: 16px !important;
   background: rgba(0, 0, 0, 0.15) !important;
   border: 1px solid var(--htg-border) !important;
   transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* Extension Health widget (Flarum 2.0 replacement for the extension grid) */
+.ExtensionsWidget-title {
+  color: var(--htg-cyan);
+}
+
+.ExtensionsWidget-section + .ExtensionsWidget-section {
+  border-top: 1px solid var(--htg-border);
 }
 
 .ExtensionListTitle {
@@ -319,7 +331,6 @@ div#content {
 
   .Button,
   .FormControl,
-  .ExtensionList-Category,
   .Widget,
   .ExtensionsWidget,
   .App-nav .AdminNav .Dropdown-menu > li > a,

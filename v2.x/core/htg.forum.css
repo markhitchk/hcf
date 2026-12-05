@@ -18,8 +18,9 @@
      Chromebook-class browser viewports
    - Day/Night compatibility patch runs last so custom loader/footer
      surfaces follow the Flarum 2 core data-theme color scheme
-   - the old Direct Messages extension is not part of Flarum 2 (core
-     Messages replaces it), so its styles are not imported here
+   - the old Direct Messages extension is not part of Flarum 2; core
+     Messages (flarum-messages) replaces it and is styled on every
+     viewport by add-ons/messages.css
 
    This prevents HCF header offsets from fighting Flarum's native
    scroll listener, mobile navigation, and desktop affix behavior.
@@ -32,6 +33,7 @@
 /* Shared extension styling runs on every viewport. */
 @import url("../add-ons/cookie-consent.css");
 @import url("../add-ons/header-stack-fix.css");
+@import url("../add-ons/messages.css");
 
 /* Relative imports inherit this entry point's pinned release revision. */
 @import url("../add-ons/motion.css") screen and (max-width: 767.98px);

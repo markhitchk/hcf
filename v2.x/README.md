@@ -51,12 +51,40 @@ is no version-local logo copy.
   mirrors the existing `.NotificationList` panel treatment onto the new
   markup; the `.NotificationList` / `.FlagList` rules stay because the
   full-page views still use them.
-- **Direct Messages add-on dropped.** The old Direct Messages extension
-  is not in Flarum 2, so `add-ons/direct-messages.css` and
-  `add-ons/direct-messages-light.css` were **not** ported and are not
-  imported anywhere in this tree (including the phone `/conversations`
-  section that used to live in `add-ons/mobile.css`). Flarum 2 ships a
-  built-in Messages system (`flarum-messages`) instead.
+- **Direct Messages add-on dropped, core Messages styled instead.** The
+  old Direct Messages extension is not in Flarum 2, so
+  `add-ons/direct-messages.css` and `add-ons/direct-messages-light.css`
+  were **not** ported and are not imported anywhere in this tree
+  (including the phone `/conversations` section that used to live in
+  `add-ons/mobile.css`). Flarum 2 ships a built-in Messages system
+  (`flarum-messages`, Dialogs) instead, and `add-ons/messages.css`
+  gives it the HCF glass/cyan treatment (dialog list, message stream,
+  composer, details/read-by modals, header messages dropdown). It is
+  imported by `core/htg.forum.css` on every viewport. Its selectors are
+  the class names from the Flarum 2.x `extensions/messages` forum
+  stylesheet.
+- **Admin theme verified against the 2.0 admin build.** `core/admin.css`
+  selectors were checked against the live Flarum 2 admin assets and the
+  framework 2.x source. The only dead selector was
+  `.ExtensionList-Category` (its 1.x ExtensionsPage is gone); it was
+  removed and the card/title treatment retargeted to the 2.0 Extension
+  Health Widget (`.ExtensionsWidget`). Everything else — AdminNav,
+  AdminHeader, ExtensionPage, modals, alerts — still exists in 2.0.
+- **Cookie Consent add-on parked.** The FoF Cookie Consent extension is
+  not present in the live Flarum 2 build (no `cc-window` markup or
+  extension registration), so `add-ons/cookie-consent.css` is currently
+  inert. It stays in the import chain: if the extension is installed
+  for Flarum 2, the styling activates with no theme change. The footer
+  script that watched for the consent banner now gives up after 30s
+  instead of observing the page forever.
+- **Error pages: validator updated to the current design.** The error
+  pages were redesigned before the port (shared FoF Pages CSS +
+  `error.css` compatibility shell + `error-loader.js`); the repo
+  validator's P3 checks now verify that design's invariants (shell
+  imports the shared stylesheets and carries no design rules of its
+  own, shells boot the loader, the loader links — never inlines — the
+  stylesheet) for both trees, instead of demanding the old standalone
+  stylesheet back.
 - **Core CSS variables mostly unchanged.** Flarum 2 kept the 1.x variable
   names HCF uses (`--body-bg`, `--control-bg`, `--muted-color`,
   `--text-color`, `--primary-color`, `--shadow-color`,
@@ -82,6 +110,7 @@ v2.x/
 │   ├── header-panels.css
 │   ├── header-stack-fix.css
 │   ├── loading-screen.css
+│   ├── messages.css
 │   ├── mobile-auth-tip.js
 │   ├── mobile-auth-tooltip.css
 │   ├── mobile.css

@@ -1886,6 +1886,17 @@
                 childList:true,
                 subtree:true
             });
+
+            /* No cookie-consent extension is present in the live Flarum 2
+               build (no .cc-window in forum.js/forum.css), so give up
+               after 30s instead of observing the whole body forever.
+               The clearance simply stays at 0 — a no-op. */
+            window.setTimeout(function(){
+                if(cookieFinderObserver){
+                    cookieFinderObserver.disconnect();
+                    cookieFinderObserver=null;
+                }
+            },30000);
         }
 
         window.addEventListener("resize",scheduleCookieConsentClearance);
@@ -2182,8 +2193,9 @@
                 continue;
             }
 
-            var code=items[i].querySelector(".IPAddress code");
-            return code?code.textContent.trim():"";
+            /* Flarum 2 IPAddress renders .IPAddress-value (no <code>). */
+            var ipElement=items[i].querySelector(".IPAddress-value,.IPAddress");
+            return ipElement?ipElement.textContent.trim():"";
         }
 
         return "";

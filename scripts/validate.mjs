@@ -265,22 +265,52 @@ if (fragmentImporterSyntax.status !== 0) {
   fail(fragmentImporterFile, fragmentImporterSyntax.stderr.trim() || "JavaScript syntax check failed");
 }
 
-// P3: error shells share one stylesheet; loader JS must not carry a duplicate CSS bundle.
+// P3: error pages use the shared FoF Pages design. error.css is only a
+// compatibility shell importing the shared page stylesheets; the HTML
+// shells carry just the loading-placeholder style and boot error-loader.js,
+// which links error.css and the page runtime. These checks verify that
+// design: pasting the old standalone error stylesheet (or a full inline
+// copy of it) back into any of these files must fail again.
 const errorCssFile = resolve(repositoryRoot, version, "pages/errors/error.css");
 const errorCss = readFileSync(errorCssFile, "utf8");
-if (!errorCss.includes("--hc: #00b8f0")) fail(errorCssFile, "primary HCF cyan token is missing");
-if (!/@media\s*\(prefers-reduced-motion:\s*reduce\)/.test(errorCss) || !/animation:\s*none\s*!important/.test(errorCss)) {
-  fail(errorCssFile, "reduced-motion error-page fallback is missing");
+for (const shared of ["hcf-page-v2.1.css", "hcf-page-runtime.css"]) {
+  if (!errorCss.includes(`${version}/pages/fof-pages/${shared}`)) {
+    fail(errorCssFile, `error.css shell does not import the shared ${shared}`);
+  }
+}
+if (/\.(hcf-hero|hcf-button|hcf-title|hcf-section|hcf-notice)\b/.test(errorCss)) {
+  fail(errorCssFile, "error.css shell carries standalone design rules; the shared FoF page CSS owns them");
+}
+if (errorCss.length > 3000) fail(errorCssFile, "error.css is no longer a small compatibility shell");
+const sharedPageCssFile = resolve(repositoryRoot, version, "pages/fof-pages/hcf-page-v2.1.css");
+const sharedPageCss = readFileSync(sharedPageCssFile, "utf8");
+if (!sharedPageCss.includes("--hcf-accent:") || !sharedPageCss.includes("#00dfe6")) {
+  fail(sharedPageCssFile, "primary HCF cyan token is missing from the shared error-page design");
+}
+if (!/@media\s*\(prefers-reduced-motion:\s*reduce\)/.test(sharedPageCss) || !/animation:\s*none\s*!important/.test(sharedPageCss)) {
+  fail(sharedPageCssFile, "reduced-motion error-page fallback is missing from the shared page CSS");
 }
 for (const name of ["403.html", "404.html", "500.html", "503.html", "error.html"]) {
   const file = resolve(repositoryRoot, version, "pages/errors", name);
   const source = readFileSync(file, "utf8");
-  if (!source.includes(`${version}/pages/errors/error.css`)) fail(file, "shared error.css is not loaded");
-  if (/<style\b/i.test(source)) fail(file, "duplicate inline error-page CSS remains");
+  if (!source.includes(`${version}/pages/errors/error-loader.js`)) fail(file, "error shell does not load error-loader.js");
+  if (/<link\b[^>]*pages\/errors\/error\.css/i.test(source)) fail(file, "error shell links error.css directly; error-loader.js owns stylesheet loading");
+  for (const styleBlock of source.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
+    if (!styleBlock[1].includes(".hcf-error-loader")) fail(file, "inline style is not the loading-placeholder style");
+    if (/\.(hcf-hero|hcf-button|hcf-title|hcf-section|hcf-notice|hcf-page)\b/.test(styleBlock[1])) {
+      fail(file, "duplicate inline error-page CSS remains");
+    }
+  }
 }
 const errorLoaderFile = resolve(repositoryRoot, version, "pages/errors/error-loader.js");
 const errorLoader = readFileSync(errorLoaderFile, "utf8");
-if (/hcf-error-style|createElement\(['\"]style['\"]\)/.test(errorLoader)) {
+if (!errorLoader.includes("createElement('link')") || !errorLoader.includes(`${version}/pages/errors/error.css`) || !errorLoader.includes("data-hcf-error-styles")) {
+  fail(errorLoaderFile, "error loader does not link the shared error.css shell");
+}
+if (!errorLoader.includes(`${version}/pages/fof-pages/hcf-page.js`)) {
+  fail(errorLoaderFile, "error loader does not load the shared page runtime");
+}
+if (/createElement\(['"]style['"]\)/.test(errorLoader) || /\.(hcf-hero|hcf-button|hcf-title)\s*\{/.test(errorLoader)) {
   fail(errorLoaderFile, "error loader still injects the extracted stylesheet");
 }
 

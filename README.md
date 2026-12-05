@@ -29,7 +29,6 @@ v1.x/
 │   ├── cookie-consent.css
 │   ├── day-night-compat.css
 │   ├── desktop-header-alerts.css
-│   ├── direct-messages.css
 │   ├── header-panels.css
 │   ├── loading-screen.css
 │   ├── mobile-auth-tip.js
@@ -77,6 +76,7 @@ v2.x/
 │   ├── header-panels.css
 │   ├── header-stack-fix.css
 │   ├── loading-screen.css
+│   ├── messages.css
 │   ├── mobile-auth-tip.js
 │   ├── mobile-auth-tooltip.css
 │   ├── mobile.css
@@ -147,27 +147,40 @@ Use the URL exactly as shown. HCF CDN references use `@main` so the forum follow
 The entry point loads the shared FoF Cookie Consent theme on every viewport, then separates phone and desktop rules at Flarum's native `767.98px` phone breakpoint:
 
 ```css
-/* Shared extension styling. */
+/* Shared extension styling (every viewport). */
 @import url("../add-ons/cookie-consent.css");
+@import url("../add-ons/header-stack-fix.css");
+@import url("../add-ons/messages.css");
 
 /* Phones: HCF add-ons plus mobile overrides. */
 @import url("../add-ons/motion.css") screen and (max-width: 767.98px);
 @import url("../add-ons/header-panels.css") screen and (max-width: 767.98px);
 @import url("../add-ons/loading-screen.css") screen and (max-width: 767.98px);
 @import url("../add-ons/mobile.css") screen and (max-width: 767.98px);
+@import url("../add-ons/mobile-auth-tooltip.css") screen and (max-width: 767.98px);
 
 /* Desktop and tablet-up. */
 @import url("./htg.desktop.css") screen and (min-width: 768px);
+@import url("../add-ons/desktop-header-alerts.css") screen and (min-width: 768px);
+@import url("../add-ons/compact-laptop.css") screen and (min-width: 768px) and (max-width: 1366px) and (max-height: 760px);
+
+/* Flarum 2 core theme synchronization (data-theme), every viewport. */
+@import url("../add-ons/day-night-compat.css");
 ```
+
+`messages.css` styles Flarum 2's built-in Messages (`flarum-messages`
+Dialogs — dialog list, message stream, composer, details/read-by modals)
+with the HCF glass/cyan treatment. It replaces the v1.x Direct Messages
+add-on styles; that extension does not exist on Flarum 2.
 
 `cookie-consent.css` styles FriendsOfFlarum Cookie Consent using the extension's standard CookieConsent v3 classes. It follows Flarum dark/light theme variables while keeping HCF cyan `#00b8f0`, includes desktop and mobile layouts, and is designed to work with the Discord feedback clearance logic in `v2.x/core/footer.html`.
 
 `mobile.css` deliberately leaves the phone header, navigation controls,
 drawer, backdrop, and content positioning to
-[Flarum 1.x's framework App styles](https://github.com/flarum/framework/blob/1.x/framework/core/less/common/App.less).
+[Flarum 2.x's framework App styles](https://github.com/flarum/framework/blob/2.x/framework/core/less/common/App.less).
 It also preserves Flarum's native
-[dropdown sheet](https://github.com/flarum/framework/blob/1.x/framework/core/less/common/Dropdown.less)
-and [mobile modal](https://github.com/flarum/framework/blob/1.x/framework/core/less/common/Modal.less)
+[dropdown sheet](https://github.com/flarum/framework/blob/2.x/framework/core/less/common/Dropdown.less)
+and [mobile modal](https://github.com/flarum/framework/blob/2.x/framework/core/less/common/Modal.less)
 positioning and transitions.
 It only supplies HCF drawer branding, extension overflow protection, Flarum's
 phone discussion-list spacing, and compact mobile styling. Only the canonical
