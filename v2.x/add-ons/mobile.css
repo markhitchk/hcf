@@ -261,12 +261,15 @@
 
     margin: 0 !important;
     padding: 0 !important;
-    overflow: hidden !important;
-    white-space: nowrap !important;
-    text-overflow: ellipsis !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    text-overflow: clip !important;
+    overflow-wrap: break-word !important;
 
     color: var(--cyan-readable) !important;
     font: inherit !important;
+    font-size: 18px !important;
+    line-height: 1.15 !important;
     text-decoration: none !important;
     -webkit-text-stroke: 0.8px #000 !important;
     paint-order: stroke fill !important;

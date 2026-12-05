@@ -48,6 +48,51 @@
 /* Final cross-viewport Flarum 2 core theme synchronization layer. */
 @import url("../add-ons/day-night-compat.css");
 
+/* Discussion list "Load More" gets the HCF glass/cyan treatment on
+   every viewport; the plain core button is unreadably dim in the
+   dark scheme. */
+.DiscussionList-loadMore{
+    margin-top:14px!important;
+}
+
+.DiscussionList-loadMore .Button{
+    display:block!important;
+    width:100%!important;
+    max-width:520px!important;
+    margin:0 auto!important;
+    padding:12px 18px!important;
+    border-radius:10px!important;
+    background:var(--control-bg)!important;
+    border:1px solid var(--primary-color)!important;
+    color:var(--cyan-readable, var(--primary-color))!important;
+    font-weight:600!important;
+    box-shadow:0 0 12px rgba(0,184,240,.25)!important;
+    transition:background .25s ease, box-shadow .25s ease!important;
+}
+
+.DiscussionList-loadMore .Button .Button-label{
+    color:inherit!important;
+}
+
+.DiscussionList-loadMore .Button:hover,
+.DiscussionList-loadMore .Button:focus{
+    background:var(--primary-color)!important;
+    color:var(--primary-inverted-color,#fff)!important;
+    box-shadow:0 0 16px rgba(0,184,240,.45)!important;
+}
+
+.DiscussionList-loadMore .Button[disabled],
+.DiscussionList-loadMore .Button.disabled{
+    opacity:.55!important;
+    box-shadow:none!important;
+}
+
+@media screen and (max-width:320px){
+    .DiscussionList-loadMore .Button{
+        box-shadow:none!important;
+    }
+}
+
 /* Discord footer feedback is enabled system-wide. */
 .hc-feedback-float{
     display:block!important;
