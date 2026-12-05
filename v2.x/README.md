@@ -72,11 +72,29 @@ is no version-local logo copy.
   AdminHeader, ExtensionPage, modals, alerts — still exists in 2.0.
 - **Cookie Consent add-on parked.** The FoF Cookie Consent extension is
   not present in the live Flarum 2 build (no `cc-window` markup or
-  extension registration), so `add-ons/cookie-consent.css` is currently
-  inert. It stays in the import chain: if the extension is installed
-  for Flarum 2, the styling activates with no theme change. The footer
-  script that watched for the consent banner now gives up after 30s
-  instead of observing the page forever.
+  extension registration), so `add-ons/cookie-consent.css` is inert. It
+  is no longer in the import chain (the selector audit below found all
+  61 of its selectors dead in this build); the file stays in the tree,
+  and if the extension is installed for Flarum 2 its import can be
+  restored in `core/htg.forum.css`. The footer script that watched for
+  the consent banner now gives up after 30s instead of observing the
+  page forever.
+- **Selector audit against the Flarum 2.x source (2026-12-05).** Every
+  selector in this tree was checked against the framework 2.x LESS/JS
+  source and the live build's compiled forum/admin CSS+JS (full table:
+  `flarum2-selector-audit.md` in the parent folder of this repo's
+  working copy). 1.8 leftovers that match nothing in 2.x were removed
+  or retargeted: `.NotificationList-header/-content/-empty` are now
+  `.HeaderList-*` (2.x `NotificationList` is a `HeaderList` subclass),
+  `.FlaggedPostsDropdown` is `.FlagsDropdown`, `.Modal-title` is
+  `.Modal-header .App-titleControl`, `.DiscussionPage-discussion` is
+  `.DiscussionPage-stream`, `.item-logout` merged into `.item-logOut`,
+  `.item-erase` is `.item-gdpr-erase`, `.SelectDropdown-menu` is
+  `.SelectDropdown .Dropdown-menu`, and the Afrux widget-framework
+  anchors (that extension is not installed) were stripped — the
+  welcome-box rules now hang off `.welcomebox-widget` itself. After
+  the pass, the only dead selectors left in the tree are the parked
+  cookie-consent file's.
 - **Error pages: validator updated to the current design.** The error
   pages were redesigned before the port (shared FoF Pages CSS +
   `error.css` compatibility shell + `error-loader.js`); the repo

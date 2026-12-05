@@ -28,7 +28,6 @@
 /* Header dropdown wrappers only. */
 .NotificationsDropdown > .Dropdown-menu,
 .FlagsDropdown > .Dropdown-menu,
-.FlaggedPostsDropdown > .Dropdown-menu,
 .DraftsDropdown > .Dropdown-menu {
   border: 0 !important;
   background: transparent !important;
@@ -127,10 +126,8 @@
 
 .SessionDropdown > .Dropdown-menu .item-logOut > a,
 .SessionDropdown > .Dropdown-menu .item-logOut > button,
-.SessionDropdown > .Dropdown-menu .item-logout > a,
-.SessionDropdown > .Dropdown-menu .item-logout > button,
-.SessionDropdown > .Dropdown-menu .item-erase > a,
-.SessionDropdown > .Dropdown-menu .item-erase > button {
+.SessionDropdown > .Dropdown-menu .item-gdpr-erase > a,
+.SessionDropdown > .Dropdown-menu .item-gdpr-erase > button {
   color: #ff6b6b !important;
 }
 
@@ -138,14 +135,10 @@
 .SessionDropdown > .Dropdown-menu .item-logOut > a:focus-visible,
 .SessionDropdown > .Dropdown-menu .item-logOut > button:hover,
 .SessionDropdown > .Dropdown-menu .item-logOut > button:focus-visible,
-.SessionDropdown > .Dropdown-menu .item-logout > a:hover,
-.SessionDropdown > .Dropdown-menu .item-logout > a:focus-visible,
-.SessionDropdown > .Dropdown-menu .item-logout > button:hover,
-.SessionDropdown > .Dropdown-menu .item-logout > button:focus-visible,
-.SessionDropdown > .Dropdown-menu .item-erase > a:hover,
-.SessionDropdown > .Dropdown-menu .item-erase > a:focus-visible,
-.SessionDropdown > .Dropdown-menu .item-erase > button:hover,
-.SessionDropdown > .Dropdown-menu .item-erase > button:focus-visible {
+.SessionDropdown > .Dropdown-menu .item-gdpr-erase > a:hover,
+.SessionDropdown > .Dropdown-menu .item-gdpr-erase > a:focus-visible,
+.SessionDropdown > .Dropdown-menu .item-gdpr-erase > button:hover,
+.SessionDropdown > .Dropdown-menu .item-gdpr-erase > button:focus-visible {
   background: rgba(220, 38, 38, .90) !important;
   color: #fff !important;
   box-shadow: inset 3px 0 0 #ff8a8a !important;
@@ -156,8 +149,7 @@
  * Never target .NotificationList/.FlagList globally: those same classes
  * are used by Flarum's dedicated /notifications and /flags phone pages.
  */
-:is(.NotificationsDropdown, .FlagsDropdown, .FlaggedPostsDropdown, .DraftsDropdown)
-:is(.NotificationList, .FlagList) {
+:is(.NotificationsDropdown, .FlagsDropdown, .DraftsDropdown) :is(.NotificationList, .FlagList) {
   box-sizing: border-box !important;
   max-width: min(430px, calc(100vw - 20px)) !important;
   max-height: min(72vh, 620px) !important;
@@ -172,8 +164,7 @@
   -webkit-backdrop-filter: blur(16px) saturate(118%) !important;
 }
 
-:is(.NotificationsDropdown, .FlagsDropdown, .FlaggedPostsDropdown, .DraftsDropdown)
-.NotificationList-header {
+:is(.NotificationsDropdown, .FlagsDropdown, .DraftsDropdown) .HeaderList-header {
   box-sizing: border-box !important;
   display: flex !important;
   align-items: center !important;
@@ -185,8 +176,7 @@
   background: rgba(255, 255, 255, .025) !important;
 }
 
-:is(.NotificationsDropdown, .FlagsDropdown, .FlaggedPostsDropdown, .DraftsDropdown)
-.NotificationList-header .App-titleControl {
+:is(.NotificationsDropdown, .FlagsDropdown, .DraftsDropdown) .HeaderList-header .App-titleControl {
   min-width: 0 !important;
   margin: 0 !important;
   color: var(--hc-panel-text) !important;
@@ -195,33 +185,28 @@
   line-height: 1.25 !important;
 }
 
-:is(.NotificationsDropdown, .FlagsDropdown, .FlaggedPostsDropdown, .DraftsDropdown)
-.NotificationList-header .App-primaryControl {
+:is(.NotificationsDropdown, .FlagsDropdown, .DraftsDropdown) .HeaderList-header .App-primaryControl {
   display: flex !important;
   flex: 0 0 auto !important;
   gap: 4px !important;
 }
 
-:is(.NotificationsDropdown, .FlagsDropdown, .FlaggedPostsDropdown, .DraftsDropdown)
-.NotificationList-header .App-primaryControl .Button {
+:is(.NotificationsDropdown, .FlagsDropdown, .DraftsDropdown) .HeaderList-header .App-primaryControl .Button {
   border: 0 !important;
   border-radius: 999px !important;
   background: rgba(255, 255, 255, .10) !important;
   color: var(--hc-panel-text) !important;
 }
 
-:is(.NotificationsDropdown, .FlagsDropdown, .FlaggedPostsDropdown, .DraftsDropdown)
-.NotificationList-header .App-primaryControl .Button:hover,
-:is(.NotificationsDropdown, .FlagsDropdown, .FlaggedPostsDropdown, .DraftsDropdown)
-.NotificationList-header .App-primaryControl .Button:focus-visible {
+:is(.NotificationsDropdown, .FlagsDropdown, .DraftsDropdown) .HeaderList-header .App-primaryControl .Button:hover,
+:is(.NotificationsDropdown, .FlagsDropdown, .DraftsDropdown) .HeaderList-header .App-primaryControl .Button:focus-visible {
   outline: 2px solid var(--hc-panel-accent) !important;
   outline-offset: 1px !important;
   background: rgba(0, 255, 255, .14) !important;
   color: var(--hc-panel-accent) !important;
 }
 
-:is(.NotificationsDropdown, .FlagsDropdown, .FlaggedPostsDropdown, .DraftsDropdown)
-.NotificationList-content {
+:is(.NotificationsDropdown, .FlagsDropdown, .DraftsDropdown) .HeaderList-content {
   box-sizing: border-box !important;
   max-height: min(58vh, 500px) !important;
   max-height: min(58dvh, 500px) !important;
@@ -233,28 +218,23 @@
   scrollbar-color: var(--hc-panel-accent) rgba(255, 255, 255, .08);
 }
 
-:is(.NotificationsDropdown, .FlagsDropdown, .FlaggedPostsDropdown, .DraftsDropdown)
-.NotificationGroup-content {
+:is(.NotificationsDropdown, .FlagsDropdown, .DraftsDropdown) .NotificationGroup-content {
   margin: 0 !important;
   padding: 4px !important;
   list-style: none !important;
 }
 
-:is(.NotificationsDropdown, .FlagsDropdown, .FlaggedPostsDropdown, .DraftsDropdown)
-:is(.NotificationList, .FlagList) .Notification {
+:is(.NotificationsDropdown, .FlagsDropdown, .DraftsDropdown) :is(.NotificationList, .FlagList) .Notification {
   border-radius: 12px !important;
   color: var(--hc-panel-text) !important;
 }
 
-:is(.NotificationsDropdown, .FlagsDropdown, .FlaggedPostsDropdown, .DraftsDropdown)
-:is(.NotificationList, .FlagList) .Notification:hover,
-:is(.NotificationsDropdown, .FlagsDropdown, .FlaggedPostsDropdown, .DraftsDropdown)
-:is(.NotificationList, .FlagList) .Notification:focus-within {
+:is(.NotificationsDropdown, .FlagsDropdown, .DraftsDropdown) :is(.NotificationList, .FlagList) .Notification:hover,
+:is(.NotificationsDropdown, .FlagsDropdown, .DraftsDropdown) :is(.NotificationList, .FlagList) .Notification:focus-within {
   background: rgba(0, 255, 255, .09) !important;
 }
 
-:is(.NotificationsDropdown, .FlagsDropdown, .FlaggedPostsDropdown, .DraftsDropdown)
-.NotificationList-empty {
+:is(.NotificationsDropdown, .FlagsDropdown, .DraftsDropdown) .HeaderList-empty {
   box-sizing: border-box !important;
   padding: 24px 14px !important;
   color: var(--hc-panel-muted) !important;
@@ -360,9 +340,7 @@
      native phone drawer is open. Flags and FoF Drafts inherit that behavior.
      Hide only Bootstrap's transient dropdown/backdrop so it cannot appear
      trapped behind the drawer before the route changes. */
-  html body .App .App-drawer
-  :is(.NotificationsDropdown, .FlagsDropdown, .FlaggedPostsDropdown, .DraftsDropdown, .HeaderDropdown)
-  > :is(.Dropdown-menu, .dropdown-backdrop) {
+  html body .App .App-drawer :is(.NotificationsDropdown, .FlagsDropdown, .DraftsDropdown, .HeaderDropdown) > :is(.Dropdown-menu, .dropdown-backdrop) {
     display: none !important;
     visibility: hidden !important;
     opacity: 0 !important;
@@ -374,10 +352,7 @@
   /* Notification actions are hover-revealed by core on pointer devices.
      Delete, schedule, dismiss, and extension actions must stay visible and
      tappable in phone sheets and direct route pages. */
-  html body .App
-  :is(.NotificationsDropdown, .FlagsDropdown, .FlaggedPostsDropdown,
-      .DraftsDropdown, .NotificationsPage, .FlagsPage, .DraftsPage)
-  .Notification-action {
+  html body .App :is(.NotificationsDropdown, .FlagsDropdown, .DraftsDropdown, .NotificationsPage, .FlagsPage, .DraftsPage) .Notification-action {
     opacity: 1 !important;
     visibility: visible !important;
     pointer-events: auto !important;
@@ -441,10 +416,10 @@
 @media (prefers-reduced-motion: reduce) {
   .SessionDropdown > .Dropdown-menu,
   .SessionDropdown > .Dropdown-menu *,
-  :is(.NotificationsDropdown, .FlagsDropdown, .FlaggedPostsDropdown, .DraftsDropdown) .NotificationList,
-  :is(.NotificationsDropdown, .FlagsDropdown, .FlaggedPostsDropdown, .DraftsDropdown) .NotificationList *,
-  :is(.NotificationsDropdown, .FlagsDropdown, .FlaggedPostsDropdown, .DraftsDropdown) .FlagList,
-  :is(.NotificationsDropdown, .FlagsDropdown, .FlaggedPostsDropdown, .DraftsDropdown) .FlagList *,
+  :is(.NotificationsDropdown, .FlagsDropdown, .DraftsDropdown) .NotificationList,
+  :is(.NotificationsDropdown, .FlagsDropdown, .DraftsDropdown) .NotificationList *,
+  :is(.NotificationsDropdown, .FlagsDropdown, .DraftsDropdown) .FlagList,
+  :is(.NotificationsDropdown, .FlagsDropdown, .DraftsDropdown) .FlagList *,
   .DraftsDropdown .DraftsList,
   .DraftsDropdown .DraftsList *,
   .HeaderDropdown .HeaderList,

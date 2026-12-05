@@ -381,8 +381,7 @@
   html body .App .Post-body,
   html body .App .DiscussionListItem,
   html body .App .Notification,
-  html body .App .UserListItem,
-  html body .App .AfruxWidgets-Widget {
+  html body .App .UserList-item {
     box-sizing: border-box !important;
     min-width: 0 !important;
     max-width: 100% !important;
@@ -403,7 +402,7 @@
   html body .App .Post-body,
   html body .App .DiscussionListItem,
   html body .App .Notification,
-  html body .App .UserListItem {
+  html body .App .UserList-item {
     overflow-wrap: anywhere !important;
   }
 
@@ -1027,8 +1026,8 @@
     text-align: center !important;
   }
 
-  .UserPage .UserCard .UserCard-controls > .Dropdown-menu .item-erase > a,
-  .UserPage .UserCard .UserCard-controls > .Dropdown-menu .item-erase > button {
+  .UserPage .UserCard .UserCard-controls > .Dropdown-menu .item-gdpr-erase > a,
+  .UserPage .UserCard .UserCard-controls > .Dropdown-menu .item-gdpr-erase > button {
     color: #ff6b6b !important;
   }
 
@@ -1073,9 +1072,9 @@
     -webkit-backdrop-filter: none !important;
   }
 
-  html body .App .NotificationsPage .NotificationList-header,
-  html body .App .FlagsPage .NotificationList-header,
-  html body .App .DraftsPage .NotificationList-header {
+  html body .App .NotificationsPage .HeaderList-header,
+  html body .App .FlagsPage .HeaderList-header,
+  html body .App .DraftsPage .HeaderList-header {
     box-sizing: border-box !important;
     position: relative !important;
     display: flex !important;
@@ -1096,9 +1095,9 @@
 
   /* Route-page titles and actions stay together in normal content flow.
      This keeps every control below the custom notice even when .App affixes. */
-  html body .App .NotificationsPage .NotificationList-header .App-titleControl,
-  html body .App .FlagsPage .NotificationList-header .App-titleControl,
-  html body .App .DraftsPage .NotificationList-header .App-titleControl {
+  html body .App .NotificationsPage .HeaderList-header .App-titleControl,
+  html body .App .FlagsPage .HeaderList-header .App-titleControl,
+  html body .App .DraftsPage .HeaderList-header .App-titleControl {
     box-sizing: border-box !important;
     position: static !important;
     z-index: auto !important;
@@ -1125,14 +1124,14 @@
     text-overflow: ellipsis !important;
   }
 
-  html body .App.affix .NotificationsPage .NotificationList-header .App-titleControl,
-  html body .App.affix .FlagsPage .NotificationList-header .App-titleControl,
-  html body .App.affix .DraftsPage .NotificationList-header .App-titleControl {
+  html body .App.affix .NotificationsPage .HeaderList-header .App-titleControl,
+  html body .App.affix .FlagsPage .HeaderList-header .App-titleControl,
+  html body .App.affix .DraftsPage .HeaderList-header .App-titleControl {
     position: static !important;
   }
 
-  html body .App .NotificationsPage .NotificationList-header .App-primaryControl,
-  html body .App .DraftsPage .NotificationList-header .App-primaryControl {
+  html body .App .NotificationsPage .HeaderList-header .App-primaryControl,
+  html body .App .DraftsPage .HeaderList-header .App-primaryControl {
     box-sizing: border-box !important;
     position: static !important;
     z-index: auto !important;
@@ -1151,13 +1150,13 @@
     padding: 0 !important;
   }
 
-  html body .App.affix .NotificationsPage .NotificationList-header .App-primaryControl,
-  html body .App.affix .DraftsPage .NotificationList-header .App-primaryControl {
+  html body .App.affix .NotificationsPage .HeaderList-header .App-primaryControl,
+  html body .App.affix .DraftsPage .HeaderList-header .App-primaryControl {
     position: static !important;
   }
 
-  html body .App .NotificationsPage .NotificationList-header .App-primaryControl .Button,
-  html body .App .DraftsPage .NotificationList-header .App-primaryControl .Button {
+  html body .App .NotificationsPage .HeaderList-header .App-primaryControl .Button,
+  html body .App .DraftsPage .HeaderList-header .App-primaryControl .Button {
     box-sizing: border-box !important;
     display: flex !important;
     align-items: center !important;
@@ -1176,9 +1175,9 @@
     touch-action: manipulation !important;
   }
 
-  html body .App .NotificationsPage .NotificationList-content,
-  html body .App .FlagsPage .NotificationList-content,
-  html body .App .DraftsPage .NotificationList-content {
+  html body .App .NotificationsPage .HeaderList-content,
+  html body .App .FlagsPage .HeaderList-content,
+  html body .App .DraftsPage .HeaderList-content {
     box-sizing: border-box !important;
     width: 100% !important;
     min-width: 0 !important;
@@ -1193,9 +1192,9 @@
     box-shadow: 0 8px 24px rgba(0, 0, 0, .18) !important;
   }
 
-  html body .App .NotificationsPage .NotificationList-empty,
-  html body .App .FlagsPage .NotificationList-empty,
-  html body .App .DraftsPage .NotificationList-empty {
+  html body .App .NotificationsPage .HeaderList-empty,
+  html body .App .FlagsPage .HeaderList-empty,
+  html body .App .DraftsPage .HeaderList-empty {
     display: grid !important;
     place-items: center !important;
     min-height: 112px !important;
@@ -1301,10 +1300,8 @@
   /* ======================================================
      COMPACT HOMEPAGE WIDGETS + BANNERS
      ====================================================== */
-  html body .App .App-content .AfruxWidgets-Widget,
-  html body .App .App-content .Widget,
-  html body .App .App-content .OnlineUsers,
-  html body .App .App-content .ForumStatistics {
+  
+  html body .App .App-content .Widget {
     box-sizing: border-box !important;
     width: 100% !important;
     max-width: 100% !important;
@@ -1314,7 +1311,7 @@
     margin-bottom: 10px !important;
   }
 
-  html body .App .App-content .AfruxWidgets-Widget-content,
+  
   html body .App .App-content .Widget-content {
     min-height: 0 !important;
     height: auto !important;
@@ -1322,7 +1319,7 @@
     border-radius: 10px !important;
   }
 
-  html body .App .App-content .AfruxWidgets-Widget-title,
+  
   html body .App .App-content .Widget-title {
     margin: 0 0 7px !important;
     font-size: 13px !important;
@@ -1330,8 +1327,7 @@
   }
 
   html body .App .App-content .Alert,
-  html body .App .App-content .Announcement,
-  html body .App .App-content .ForumAnnouncement {
+  html body .App .App-content .Announcement {
     box-sizing: border-box !important;
     min-height: 0 !important;
     height: auto !important;
@@ -1348,8 +1344,7 @@
      and 50px right reservation (15px + 35px). HCF adds only a
      subtle divider; desktop card/flex rules are neutralized here.
      ====================================================== */
-  html body .App .IndexPage .DiscussionList-header,
-  html body .App .IndexPage .DiscussionList-controls {
+  html body .App .IndexPage .IndexPage-toolbar {
     margin-top: 6px !important;
     margin-bottom: 7px !important;
   }

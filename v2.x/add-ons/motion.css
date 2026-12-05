@@ -62,9 +62,9 @@
 ========================================================= */
 
 .App-content > .container,
-.IndexPage-results,
-.DiscussionPage-discussion,
-.UserPage-content,
+.IndexPage .DiscussionList,
+.DiscussionPage-stream,
+.UserPage,
 .NotificationsPage,
 .FlagsPage,
 .DraftsPage {
@@ -246,8 +246,7 @@
 /* Unread state stays noticeable without moving its control. */
 .item-notifications .Button-badge,
 .item-privateDiscussions .Button-badge,
-.NotificationsDropdown-unread,
-.NotificationGrid-unread {
+.NotificationsDropdown .HeaderDropdownBubble {
   animation: hc-badge-pulse 2.6s ease-in-out infinite;
 }
 
@@ -303,7 +302,7 @@
 
 .Dropdown-menu > li > a,
 .Dropdown-menu > li > button,
-.SelectDropdown-menu > li > button,
+.SelectDropdown .Dropdown-menu > li > button,
 .Notification {
   transition:
     background-color var(--hc-motion-fast) ease,
@@ -339,7 +338,7 @@
 .DiscussionListItem-main,
 .DiscussionListItem-author .Avatar,
 .Post-body,
-.UserListItem-info {
+.UserList-userinfo {
   animation: hc-content-rise var(--hc-motion-panel) var(--hc-motion-spring) both;
 }
 
@@ -367,8 +366,7 @@
 .PostStream-item,
 .Post,
 .TagTile,
-.UserListItem,
-.AfruxWidgets-Widget {
+.UserList-item {
   transition:
     background-color var(--hc-motion-normal) ease,
     border-color var(--hc-motion-normal) ease,
@@ -434,8 +432,8 @@
    layer never animates or transitions their Popper transform.
 ========================================================= */
 
-.AfruxWidgets-Widget.welcomebox-widget,
-.AfruxWidgets-Widget.welcomebox-widget * {
+.welcomebox-widget,
+.welcomebox-widget * {
   animation: none !important;
 }
 
@@ -474,9 +472,9 @@
   }
 
   .App-content > .container,
-  .IndexPage-results,
-  .DiscussionPage-discussion,
-  .UserPage-content,
+  .IndexPage .DiscussionList,
+  .DiscussionPage-stream,
+  .UserPage,
   .NotificationsPage,
   .FlagsPage,
   .DraftsPage,
@@ -485,20 +483,19 @@
   .Header-title::before,
   .Header-controls > li,
   .Button-badge,
-  .NotificationsDropdown-unread,
-  .NotificationGrid-unread,
+  .NotificationsDropdown .HeaderDropdownBubble,
   .Dropdown-menu,
-  .SelectDropdown-menu,
+  .SelectDropdown .Dropdown-menu,
   .NotificationList,
   .FlagList,
   .Search-results,
   .Dropdown-menu > li > *,
-  .SelectDropdown-menu > li > *,
+  .SelectDropdown .Dropdown-menu > li > *,
   .Notification-content,
   .DiscussionListItem-main,
   .DiscussionListItem-author .Avatar,
   .Post-body,
-  .UserListItem-info,
+  .UserList-userinfo,
   .Modal-content,
   .Modal-body > *,
   .Alert,
@@ -512,8 +509,7 @@
   .PostStream-item,
   .Post,
   .TagTile,
-  .UserListItem,
-  .AfruxWidgets-Widget,
+  .UserList-item,
   .Badge,
   .TagLabel,
   .DiscussionListItem-title,
@@ -521,7 +517,6 @@
     transition-duration: 1ms !important;
   }
 }
-
 
 /* P3: reduced-motion touch feedback must not scale controls. */
 @media (prefers-reduced-motion: reduce) {

@@ -3,8 +3,6 @@
 
    Mobile and desktop are intentionally separated at Flarum's
    native 767.98px phone breakpoint.
-   - FoF Cookie Consent receives the shared HCF dark/light theme
-     on every viewport and coordinates with footer Discord feedback
    - the custom notice stays in normal document flow; Flarum alone
      owns native header/navigation affix positioning after it scrolls away
    - <= 767.98px: Flarum owns navigation/drawer behavior;
@@ -30,8 +28,9 @@
    Updated: 2026-12-05
 ========================================================== */
 
-/* Shared extension styling runs on every viewport. */
-@import url("../add-ons/cookie-consent.css");
+/* Shared extension styling runs on every viewport. The FoF Cookie Consent
+   add-on is not imported: that extension is not part of the Flarum 2 build,
+   so its stylesheet stays parked in add-ons/cookie-consent.css. */
 @import url("../add-ons/header-stack-fix.css");
 @import url("../add-ons/messages.css");
 

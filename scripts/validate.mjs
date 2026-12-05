@@ -173,7 +173,7 @@ for (const version of ["v1.x", "v2.x"]) {
 const entryFile = resolve(repositoryRoot, version, "core/htg.forum.css");
 const entry = readFileSync(entryFile, "utf8");
 for (const required of [
-  '../add-ons/cookie-consent.css")',
+  ...(version === "v1.x" ? ['../add-ons/cookie-consent.css")'] : []),
   '../add-ons/motion.css") screen and (max-width: 767.98px)',
   '../add-ons/header-panels.css") screen and (max-width: 767.98px)',
   ...(version === "v1.x" ? ['../add-ons/direct-messages.css") screen and (max-width: 767.98px)'] : []),
@@ -208,7 +208,7 @@ for (const required of [
   ".TextEditor-controls .item-submit",
   "position: fixed !important",
   "top: var(--hc-banner-height, 0px) !important",
-  ".NotificationList-header .App-primaryControl",
+  version === "v1.x" ? ".NotificationList-header .App-primaryControl" : ".HeaderList-header .App-primaryControl",
   "position: static !important",
   "min-height: 52px !important",
   "padding-left: 60px !important",

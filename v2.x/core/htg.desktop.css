@@ -847,7 +847,7 @@ li.item-session .Dropdown-toggle.Button--user .Button-label {
   order: 3 !important;
 }
 
-:is(.LogInModal, .SignUpModal, .ForgotPasswordModal) .Modal-title {
+:is(.LogInModal, .SignUpModal, .ForgotPasswordModal) .Modal-header .App-titleControl {
   font-weight: 600 !important;
   font-size: 18px !important;
   letter-spacing: 0.4px !important;
@@ -1142,8 +1142,6 @@ li.item-session .Dropdown-toggle.Button--user .Button-label {
 .catalog-top {
   display: none !important;
 }
-
-
 
 /* ===================================
    ACCESSIBILITY + DEFENSIVE FIXES
@@ -1522,17 +1520,17 @@ li.item-session .Dropdown-toggle.Button--user:focus-visible,
 }
 
 /* Erase is a destructive profile action and should match Log Out. */
-.UserPage .UserCard .UserCard-controls > .Dropdown-menu .item-erase > a,
-.UserPage .UserCard .UserCard-controls > .Dropdown-menu .item-erase > button,
+.UserPage .UserCard .UserCard-controls > .Dropdown-menu .item-gdpr-erase > a,
+.UserPage .UserCard .UserCard-controls > .Dropdown-menu .item-gdpr-erase > button,
 .UserPage .UserCard .UserCard-controls > .Dropdown-menu
 :is(a, button):has(.fa-eraser) {
   color: #ff4d4d !important;
 }
 
-.UserPage .UserCard .UserCard-controls > .Dropdown-menu .item-erase > a:hover,
-.UserPage .UserCard .UserCard-controls > .Dropdown-menu .item-erase > a:focus-visible,
-.UserPage .UserCard .UserCard-controls > .Dropdown-menu .item-erase > button:hover,
-.UserPage .UserCard .UserCard-controls > .Dropdown-menu .item-erase > button:focus-visible,
+.UserPage .UserCard .UserCard-controls > .Dropdown-menu .item-gdpr-erase > a:hover,
+.UserPage .UserCard .UserCard-controls > .Dropdown-menu .item-gdpr-erase > a:focus-visible,
+.UserPage .UserCard .UserCard-controls > .Dropdown-menu .item-gdpr-erase > button:hover,
+.UserPage .UserCard .UserCard-controls > .Dropdown-menu .item-gdpr-erase > button:focus-visible,
 .UserPage .UserCard .UserCard-controls > .Dropdown-menu
 :is(a, button):has(.fa-eraser):hover,
 .UserPage .UserCard .UserCard-controls > .Dropdown-menu
@@ -1592,36 +1590,26 @@ li.item-session .Dropdown-toggle.Button--user:focus-visible,
    the header.
 =================================== */
 @media (min-width: 1027px) {
-  .AfruxWidgets-sideNavAlt.AfruxWidgets-WidgetSection {
-    position: sticky !important;
-    top: 64px !important;
-    align-self: flex-start !important;
-    height: max-content !important;
-    overflow: visible !important;
-    z-index: 25 !important;
-  }
 
-  .AfruxWidgets-sideNavAlt .AfruxWidgets-Widget.welcomebox-widget,
-  .AfruxWidgets-sideNavAlt .welcomebox-widget .AfruxWidgets-Widget-content,
-  .AfruxWidgets-sideNavAlt .welcomebox-widget .containerwb,
-  .AfruxWidgets-sideNavAlt .welcomebox-widget .backgrwb {
+  .welcomebox-widget,
+  .welcomebox-widget .containerwb,
+  .welcomebox-widget .backgrwb {
     overflow: visible !important;
   }
 
   /* The extension already adds spacing around the widget.
      Removing only the top margin gives the sticky header offset
      one predictable source of spacing. */
-  .AfruxWidgets-sideNavAlt .welcomebox-widget .containerwb {
+  .welcomebox-widget .containerwb {
     margin-top: 0 !important;
   }
 
-  .AfruxWidgets-sideNavAlt .welcomebox-widget .backgrwb {
+  .welcomebox-widget .backgrwb {
     position: relative !important;
   }
 
   /* Restore and keep the Log Out control above the avatar/card. */
-  .AfruxWidgets-sideNavAlt .welcomebox-widget
-  .backgrwb > button.Dropdown-toggle.Button.logwbox.hasIcon {
+  .welcomebox-widget .backgrwb > button.Dropdown-toggle.Button.logwbox.hasIcon {
     position: absolute !important;
     display: flex !important;
     visibility: visible !important;
@@ -1650,10 +1638,8 @@ li.item-session .Dropdown-toggle.Button--user:focus-visible,
     z-index: 30 !important;
   }
 
-  .AfruxWidgets-sideNavAlt .welcomebox-widget
-  .backgrwb > button.logwbox .Button-icon,
-  .AfruxWidgets-sideNavAlt .welcomebox-widget
-  .backgrwb > button.logwbox .logoutt {
+  .welcomebox-widget .backgrwb > button.logwbox .Button-icon,
+  .welcomebox-widget .backgrwb > button.logwbox .logoutt {
     display: block !important;
     visibility: visible !important;
     opacity: 1 !important;
@@ -1664,18 +1650,14 @@ li.item-session .Dropdown-toggle.Button--user:focus-visible,
     line-height: 30px !important;
   }
 
-  .AfruxWidgets-sideNavAlt .welcomebox-widget
-  .backgrwb > button.logwbox:hover,
-  .AfruxWidgets-sideNavAlt .welcomebox-widget
-  .backgrwb > button.logwbox:focus-visible {
+  .welcomebox-widget .backgrwb > button.logwbox:hover,
+  .welcomebox-widget .backgrwb > button.logwbox:focus-visible {
     background: rgba(255, 0, 0, 0.18) !important;
     color: #ff6b6b !important;
   }
 
-  .AfruxWidgets-sideNavAlt .welcomebox-widget
-  .backgrwb > button.logwbox:hover .Button-icon,
-  .AfruxWidgets-sideNavAlt .welcomebox-widget
-  .backgrwb > button.logwbox:focus-visible .Button-icon {
+  .welcomebox-widget .backgrwb > button.logwbox:hover .Button-icon,
+  .welcomebox-widget .backgrwb > button.logwbox:focus-visible .Button-icon {
     color: #ff6b6b !important;
   }
 }
@@ -1691,9 +1673,7 @@ a:has(.fa-sign-out-alt),
 button:has(.fa-right-from-bracket),
 a:has(.fa-right-from-bracket),
 .item-logOut button,
-.item-logOut a,
-.item-logout button,
-.item-logout a {
+.item-logOut a {
   color: #ff4d4d !important;
 }
 
@@ -1711,9 +1691,7 @@ button:has(.fa-right-from-bracket) .Button-icon,
 a:has(.fa-right-from-bracket) .Button-label,
 a:has(.fa-right-from-bracket) .Button-icon,
 .item-logOut .Button-label,
-.item-logOut .Button-icon,
-.item-logout .Button-label,
-.item-logout .Button-icon {
+.item-logOut .Button-icon {
   color: inherit !important;
 }
 
@@ -1733,11 +1711,7 @@ a:has(.fa-right-from-bracket):focus,
 .item-logOut button:hover,
 .item-logOut button:focus,
 .item-logOut a:hover,
-.item-logOut a:focus,
-.item-logout button:hover,
-.item-logout button:focus,
-.item-logout a:hover,
-.item-logout a:focus {
+.item-logOut a:focus {
   color: #fff !important;
   background: rgba(220, 38, 38, 0.9) !important;
 }

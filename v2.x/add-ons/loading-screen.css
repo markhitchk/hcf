@@ -27,30 +27,14 @@
    WELCOME BOX — CARD-SHAPED ANIMATED OUTLINE
 ========================================================= */
 
-.AfruxWidgets-sideNavAlt
-.AfruxWidgets-Widget.welcomebox-widget
-.AfruxWidgets-Widget-content
-.containerwb
-.backgrwb,
-.AfruxWidgets-sideNavAlt
-.AfruxWidgets-Widget.welcomebox-widget
-.AfruxWidgets-Widget-content
-.containerwb
-.backgrwbguest {
+.welcomebox-widget .containerwb .backgrwb,
+.welcomebox-widget .containerwb .backgrwbguest {
   position: relative !important;
   isolation: isolate;
 }
 
-.AfruxWidgets-sideNavAlt
-.AfruxWidgets-Widget.welcomebox-widget
-.AfruxWidgets-Widget-content
-.containerwb
-.backgrwb::after,
-.AfruxWidgets-sideNavAlt
-.AfruxWidgets-Widget.welcomebox-widget
-.AfruxWidgets-Widget-content
-.containerwb
-.backgrwbguest::after {
+.welcomebox-widget .containerwb .backgrwb::after,
+.welcomebox-widget .containerwb .backgrwbguest::after {
   content: "" !important;
   position: absolute !important;
   inset: 0 !important;
@@ -69,16 +53,8 @@
 }
 
 @supports ((-webkit-mask-composite: xor) or (mask-composite: exclude)) {
-  .AfruxWidgets-sideNavAlt
-  .AfruxWidgets-Widget.welcomebox-widget
-  .AfruxWidgets-Widget-content
-  .containerwb
-  .backgrwb::after,
-  .AfruxWidgets-sideNavAlt
-  .AfruxWidgets-Widget.welcomebox-widget
-  .AfruxWidgets-Widget-content
-  .containerwb
-  .backgrwbguest::after {
+  .welcomebox-widget .containerwb .backgrwb::after,
+  .welcomebox-widget .containerwb .backgrwbguest::after {
     border: 0 !important;
     padding: 1px !important;
     background: linear-gradient(
@@ -323,16 +299,8 @@
     height: 7px !important;
   }
 
-  .AfruxWidgets-sideNavAlt
-  .AfruxWidgets-Widget.welcomebox-widget
-  .AfruxWidgets-Widget-content
-  .containerwb
-  .backgrwb::after,
-  .AfruxWidgets-sideNavAlt
-  .AfruxWidgets-Widget.welcomebox-widget
-  .AfruxWidgets-Widget-content
-  .containerwb
-  .backgrwbguest::after {
+  .welcomebox-widget .containerwb .backgrwb::after,
+  .welcomebox-widget .containerwb .backgrwbguest::after {
     border-radius: 20px 20px 0 0 !important;
   }
 }
@@ -359,16 +327,8 @@
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .AfruxWidgets-sideNavAlt
-  .AfruxWidgets-Widget.welcomebox-widget
-  .AfruxWidgets-Widget-content
-  .containerwb
-  .backgrwb::after,
-  .AfruxWidgets-sideNavAlt
-  .AfruxWidgets-Widget.welcomebox-widget
-  .AfruxWidgets-Widget-content
-  .containerwb
-  .backgrwbguest::after,
+  .welcomebox-widget .containerwb .backgrwb::after,
+  .welcomebox-widget .containerwb .backgrwbguest::after,
   #flarum-loading::before,
   #flarum-loading::after {
     animation: none !important;
