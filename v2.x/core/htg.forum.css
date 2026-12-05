@@ -48,9 +48,9 @@
 /* Final cross-viewport Flarum 2 core theme synchronization layer. */
 @import url("../add-ons/day-night-compat.css");
 
-/* Discussion list "Load More" gets the HCF glass/cyan treatment on
-   every viewport; the plain core button is unreadably dim in the
-   dark scheme. */
+/* Discussion list "Load More" uses the same glass button recipe as
+   the theme's other buttons (sign-up / welcome box): control surface,
+   control border, 12px radius, cyan-readable label, backdrop blur. */
 .DiscussionList-loadMore{
     margin-top:14px!important;
 }
@@ -58,16 +58,15 @@
 .DiscussionList-loadMore .Button{
     display:block!important;
     width:100%!important;
-    max-width:520px!important;
-    margin:0 auto!important;
     padding:12px 18px!important;
-    border-radius:10px!important;
-    background:var(--control-bg)!important;
-    border:1px solid var(--primary-color)!important;
-    color:var(--cyan-readable, var(--primary-color))!important;
+    background:var(--control-bg, rgba(0,0,0,0.05))!important;
+    border:1px solid var(--control-border, rgba(0,0,0,0.15))!important;
+    border-radius:12px!important;
     font-weight:600!important;
-    box-shadow:0 0 12px rgba(0,184,240,.25)!important;
-    transition:background .25s ease, box-shadow .25s ease!important;
+    color:var(--cyan-readable, var(--primary-color))!important;
+    backdrop-filter:blur(10px)!important;
+    -webkit-backdrop-filter:blur(10px)!important;
+    transition:all 0.2s ease!important;
 }
 
 .DiscussionList-loadMore .Button .Button-label{
@@ -76,20 +75,20 @@
 
 .DiscussionList-loadMore .Button:hover,
 .DiscussionList-loadMore .Button:focus{
-    background:var(--primary-color)!important;
-    color:var(--primary-inverted-color,#fff)!important;
-    box-shadow:0 0 16px rgba(0,184,240,.45)!important;
+    color:var(--cyan-readable, var(--primary-color))!important;
+    transform:translateY(-2px)!important;
 }
 
 .DiscussionList-loadMore .Button[disabled],
 .DiscussionList-loadMore .Button.disabled{
     opacity:.55!important;
-    box-shadow:none!important;
+    transform:none!important;
 }
 
 @media screen and (max-width:320px){
     .DiscussionList-loadMore .Button{
-        box-shadow:none!important;
+        backdrop-filter:none!important;
+        -webkit-backdrop-filter:none!important;
     }
 }
 
